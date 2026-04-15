@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NL2SQL Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #020617, #0f172a);
+      color: var(--text);
+    }
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .hero, .panel {
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .hero { padding: 28px; margin-bottom: 20px; }
+    .hero p { color: var(--muted); max-width: 900px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+    .panel { padding: 22px; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      padding: 14px;
+      font: inherit;
+    }
+    button {
+      margin-top: 12px;
+      background: var(--accent);
+      border: none;
+      color: #06283d;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.95; }
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--text);
+      background: #0b1220;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .muted { color: var(--muted); }
+    pre {
+      white-space: pre-wrap;
+      background: #020617;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: #bae6fd; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+    .stack { display: grid; gap: 20px; }
+    .success { color: var(--ok); }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>NL2SQL Demo App</h1>
+      <p>Ask questions in natural language and get generated SQL plus query results over dummy data. The sample tables are shown below so the user can see exactly what data is available before asking questions.</p>
+    </section>
+
+    <section class="layout">
+      <div class="stack">
+        <div class="panel">
+          <h2>Ask a Question</h2>
+          <p class="muted">Examples: “show all employees”, “average salary by department”, “show all active projects”.</p>
+          <textarea id="question" placeholder="Type a natural language query..."></textarea>
+          <br />
+          <button id="runBtn">Generate SQL & Run</button>
+          <div class="examples">
+            {% for example in examples %}
+              <span class="chip" onclick="useExample('{{ example }}')">{{ example }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Generated SQL</h2>
+          <pre id="sqlBox">Your generated SQL will appear here.</pre>
+          <h3>Results</h3>
+          <div id="results" class="muted">Run a query to see results.</div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="panel">
+          <h2>Schema</h2>
+          {% for table_name, columns in schema.items() %}
+            <p><strong>{{ table_name }}</strong>: {{ columns | join(', ') }}</p>
+          {% endfor %}
+        </div>
+
+        {% for table_name, rows in preview.items() %}
+        <div class="panel">
+          <h2>Dummy Data: {{ table_name }}</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  {% for key in rows[0].keys() %}
+                    <th>{{ key }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in rows %}
+                <tr>
+                  {% for value in row.values() %}
+                    <td>{{ value }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const questionInput = document.getElementById('question');
+    const sqlBox = document.getElementById('sqlBox');
+    const resultsBox = document.getElementById('results');
+    const runBtn = document.getElementById('runBtn');
+
+    function useExample(text) {
+      questionInput.value = text;
+      questionInput.focus();
+    }
+
+    function renderTable(rows) {
+      if (!rows || rows.length === 0) {
+        return '<p class="success">Query ran successfully, but returned no rows.</p>';
+      }
+      const headers = Object.keys(rows[0]);
+      const thead = `<thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${rows.map(row => `<tr>${headers.map(h => `<td>${row[h]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      return `<div class="table-wrap"><table>${thead}${tbody}</table></div>`;
+    }
+
+    async function runQuery() {
+      const question = questionInput.value.trim();
+      if (!question) {
+        sqlBox.textContent = 'Please enter a question first.';
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      sqlBox.textContent = 'Generating SQL...';
+      resultsBox.innerHTML = 'Running query...';
+
+      const response = await fetch('/api/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        sqlBox.textContent = 'No SQL generated.';
+        resultsBox.innerHTML = `<p style="color:#fca5a5;">${data.error || 'Something went wrong.'}</p>`;
+        return;
+      }
+
+      sqlBox.textContent = data.sql;
+      resultsBox.innerHTML = renderTable(data.rows);
+    }
+
+    runBtn.addEventListener('click', runQuery);
+  </script>
+</body>
+</html>
