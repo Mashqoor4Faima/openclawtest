@@ -1,0 +1,379 @@
+:root {
+  color: #e5eef8;
+  background:
+    radial-gradient(circle at top, #172033 0%, #0b1020 45%, #070b16 100%);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: rgba(7, 11, 22, 0.92);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(10, 14, 28, 0.75);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #69b7ff, #7c4dff);
+  color: white;
+  font-weight: 800;
+}
+
+.brand p,
+.subtitle,
+.metric-card p,
+.task-item p,
+.upgrade-card p,
+.setting-row span,
+.feed-list,
+.nav-item {
+  color: #96a3b8;
+}
+
+.nav-section {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-item {
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: 14px;
+  transition: 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: #f8fbff;
+  background: rgba(105, 183, 255, 0.12);
+}
+
+.upgrade-card,
+.panel,
+.metric-card {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.72);
+  border-radius: 24px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+}
+
+.upgrade-card {
+  padding: 20px;
+}
+
+.upgrade-card h3,
+.panel h3,
+.topbar h1,
+.metric-card h2 {
+  margin: 0;
+  color: #f8fbff;
+}
+
+.upgrade-card button,
+.primary,
+.secondary {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.upgrade-card button,
+.primary {
+  background: linear-gradient(135deg, #69b7ff, #7c4dff);
+  color: white;
+}
+
+.secondary {
+  background: rgba(148, 163, 184, 0.12);
+  color: #eff6ff;
+}
+
+.main-panel {
+  padding: 32px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.topbar h1 {
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  line-height: 1;
+  margin: 6px 0 10px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.topbar-actions input {
+  min-width: 240px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  color: #f8fbff;
+  background: rgba(148, 163, 184, 0.09);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: #69b7ff;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.metric-card {
+  padding: 22px;
+}
+
+.metric-row,
+.panel-header,
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.badge,
+.pill {
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.badge.positive {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.badge.neutral,
+.pill,
+.pill.muted {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.sparkline {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 52px;
+}
+
+.sparkline span,
+.chart-bars span {
+  border-radius: 999px 999px 6px 6px;
+  background: linear-gradient(180deg, #69b7ff, #7c4dff);
+}
+
+.sparkline span:nth-child(1) { height: 36%; }
+.sparkline span:nth-child(2) { height: 52%; }
+.sparkline span:nth-child(3) { height: 44%; }
+.sparkline span:nth-child(4) { height: 70%; }
+.sparkline span:nth-child(5) { height: 64%; }
+.sparkline span:nth-child(6) { height: 88%; }
+.sparkline span:nth-child(7) { height: 76%; }
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  padding: 22px;
+}
+
+.chart-panel {
+  min-height: 360px;
+}
+
+.chart-area {
+  margin-top: 24px;
+  height: 260px;
+  padding: 22px;
+  border-radius: 20px;
+  background:
+    linear-gradient(to top, rgba(148, 163, 184, 0.06), transparent),
+    repeating-linear-gradient(
+      to top,
+      rgba(148, 163, 184, 0.09) 0,
+      rgba(148, 163, 184, 0.09) 1px,
+      transparent 1px,
+      transparent 52px
+    );
+}
+
+.chart-bars {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.chart-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 12px;
+  color: #7f8ba1;
+  font-size: 0.85rem;
+}
+
+.task-list,
+.settings-stack,
+.feed-list {
+  margin-top: 18px;
+}
+
+.task-list,
+.settings-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.task-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.check,
+.feed-dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #69b7ff;
+  box-shadow: 0 0 0 6px rgba(105, 183, 255, 0.12);
+}
+
+.feed-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.feed-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.setting-row {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #69b7ff;
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    gap: 24px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .content-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .main-panel,
+  .sidebar {
+    padding: 20px;
+  }
+
+  .topbar,
+  .topbar-actions {
+    flex-direction: column;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .topbar-actions input,
+  .primary,
+  .secondary {
+    width: 100%;
+  }
+}
