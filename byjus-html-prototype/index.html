@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning App Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="panel">
+      <h1>Editable Learning App</h1>
+      <p>
+        Plain HTML/CSS/JS prototype based on your image. Use the controls below to switch screens and edit content directly in the code.
+      </p>
+
+      <div class="panel-section">
+        <h2>Quick Navigation</h2>
+        <div class="nav-buttons">
+          <button class="action-btn" data-open-screen="library">Library</button>
+          <button class="action-btn" data-open-screen="login">Login</button>
+          <button class="action-btn" data-open-screen="home">Home</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Demo Interactions</h2>
+        <ul>
+          <li>Tabs switch between Library and Personalised.</li>
+          <li>Accordion sections expand/collapse.</li>
+          <li>OTP form validates basic mobile input.</li>
+          <li>Carousel can move between slides.</li>
+          <li>Subject icons and bottom nav are clickable.</li>
+        </ul>
+      </div>
+
+      <div class="panel-section">
+        <h2>Files to edit</h2>
+        <code>index.html</code>
+        <code>styles.css</code>
+        <code>app.js</code>
+      </div>
+    </aside>
+
+    <main class="phone-grid">
+      <section class="phone-frame screen active" id="screen-library">
+        <div class="status-bar">
+          <span>11:11</span>
+          <span>◔◔◔</span>
+        </div>
+        <header class="topbar">
+          <button class="icon-btn">←</button>
+          <h2>Geography</h2>
+          <button class="icon-btn">⌕</button>
+        </header>
+
+        <div class="screen-body">
+          <div class="segmented">
+            <button class="segment active" data-tab="library">Library</button>
+            <button class="segment" data-tab="personalised">Personalised</button>
+          </div>
+          <p class="muted center" id="tab-summary">7 chapters, 32 journeys</p>
+
+          <div class="content-panel tab-content active" id="tab-library">
+            <div class="section-head">
+              <h3>Continue Watching</h3>
+              <button class="text-btn">See all</button>
+            </div>
+
+            <div class="resume-card">
+              <div>
+                <strong>Inside Our Earth</strong>
+                <p>Last learned · Today</p>
+                <div class="progress"><span style="width: 38%"></span></div>
+              </div>
+              <button class="pill-dark">Resume</button>
+            </div>
+
+            <div class="accordion-list">
+              <article class="accordion-item open">
+                <button class="accordion-head">
+                  <div class="topic-meta">
+                    <span class="topic-icon green">◔</span>
+                    <div>
+                      <strong>Environment</strong>
+                      <p>5 journeys</p>
+                    </div>
+                  </div>
+                  <span>⌄</span>
+                </button>
+                <div class="accordion-body">
+                  <ul>
+                    <li>Ecosystem basics</li>
+                    <li>Natural resources</li>
+                    <li>Conservation</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="accordion-item">
+                <button class="accordion-head">
+                  <div class="topic-meta">
+                    <span class="topic-icon green">◎</span>
+                    <div>
+                      <strong>Inside Our Earth</strong>
+                      <p>12 journeys</p>
+                    </div>
+                  </div>
+                  <span>⌄</span>
+                </button>
+                <div class="accordion-body">
+                  <ul>
+                    <li>Layers of the earth</li>
+                    <li>Rocks and minerals</li>
+                    <li>Volcanoes</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="accordion-item">
+                <button class="accordion-head">
+                  <div class="topic-meta">
+                    <span class="topic-icon green">◌</span>
+                    <div>
+                      <strong>Our Changing Earth</strong>
+                      <p>11 journeys</p>
+                    </div>
+                  </div>
+                  <span>⌄</span>
+                </button>
+                <div class="accordion-body">
+                  <ul>
+                    <li>Weathering</li>
+                    <li>Erosion and deposition</li>
+                    <li>Earth movements</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="accordion-item">
+                <button class="accordion-head">
+                  <div class="topic-meta">
+                    <span class="topic-icon green">◍</span>
+                    <div>
+                      <strong>Air</strong>
+                      <p>5 journeys</p>
+                    </div>
+                  </div>
+                  <span>⌄</span>
+                </button>
+                <div class="accordion-body">
+                  <ul>
+                    <li>Composition of air</li>
+                    <li>Atmosphere</li>
+                    <li>Pressure and winds</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="accordion-item">
+                <button class="accordion-head">
+                  <div class="topic-meta">
+                    <span class="topic-icon green">◐</span>
+                    <div>
+                      <strong>Water</strong>
+                      <p>5 journeys</p>
+                    </div>
+                  </div>
+                  <span>⌄</span>
+                </button>
+                <div class="accordion-body">
+                  <ul>
+                    <li>Water cycle</li>
+                    <li>Oceans</li>
+                    <li>Freshwater sources</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="content-panel tab-content" id="tab-personalised">
+            <div class="empty-state">
+              <div class="empty-icon">✨</div>
+              <h3>Personalised learning</h3>
+              <p>Recommendations based on your activity can appear here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="phone-frame screen" id="screen-login">
+        <div class="status-bar">
+          <span>11:11</span>
+          <span>◔◔◔</span>
+        </div>
+        <div class="screen-body login-screen">
+          <div class="brand">BYJU'S</div>
+
+          <div class="login-copy">
+            <h2>Enter your mobile number</h2>
+          </div>
+
+          <form id="otp-form" class="otp-form">
+            <div class="phone-input-wrap">
+              <div class="country-code">🇮🇳 <span>▾</span></div>
+              <input id="mobile-number" type="tel" placeholder="999-922-2022" maxlength="14" />
+            </div>
+            <button type="submit" class="primary-btn">Send OTP</button>
+            <p class="form-message" id="form-message"></p>
+          </form>
+
+          <div class="student-illustration">
+            <div class="halo"></div>
+            <div class="student-body"></div>
+            <div class="grad-cap"></div>
+            <div class="book"></div>
+            <div class="spark spark-a"></div>
+            <div class="spark spark-b"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="phone-frame screen" id="screen-home">
+        <div class="status-bar">
+          <span>11:11</span>
+          <span>◔◔◔</span>
+        </div>
+        <header class="topbar home-topbar">
+          <button class="icon-btn">☰</button>
+          <div class="brand small">BYJU'S</div>
+          <div class="ghost-space"></div>
+        </header>
+
+        <div class="screen-body with-bottom-nav">
+          <div class="carousel" data-current-slide="0">
+            <div class="slides">
+              <article class="slide active orange">
+                <div>
+                  <h3>Learn with professionals</h3>
+                  <button class="pill-dark">Explore</button>
+                </div>
+                <div class="shape-person"></div>
+              </article>
+              <article class="slide blue">
+                <div>
+                  <h3>Prepare smarter every day</h3>
+                  <button class="pill-dark">Start</button>
+                </div>
+                <div class="shape-person alt"></div>
+              </article>
+              <article class="slide purple">
+                <div>
+                  <h3>Live classes for every subject</h3>
+                  <button class="pill-dark">Join</button>
+                </div>
+                <div class="shape-person third"></div>
+              </article>
+            </div>
+            <div class="carousel-dots">
+              <button class="dot active" data-slide="0"></button>
+              <button class="dot" data-slide="1"></button>
+              <button class="dot" data-slide="2"></button>
+            </div>
+          </div>
+
+          <button class="primary-btn wide">Book A Free Class Now</button>
+
+          <div class="subject-grid">
+            <button class="subject-card cyan"><span>≡</span><small>Mathematics</small></button>
+            <button class="subject-card lavender"><span>⚛</span><small>Science</small></button>
+            <button class="subject-card pink"><span>A</span><small>English</small></button>
+            <button class="subject-card mist"><span>अ</span><small>Hindi</small></button>
+            <button class="subject-card sand"><span>⚗</span><small>Biology</small></button>
+            <button class="subject-card lilac"><span>🧪</span><small>Chemistry</small></button>
+            <button class="subject-card periwinkle"><span>⚖</span><small>Civics</small></button>
+            <button class="subject-card lime"><span>◍</span><small>Geography</small></button>
+          </div>
+
+          <section class="quiz-section">
+            <div class="section-head compact">
+              <h3>Quiz Time</h3>
+            </div>
+            <div class="quiz-card">
+              <div>
+                <strong>Want to earn rewards?</strong>
+                <p>Your feedback really matters</p>
+                <button class="pill-dark">Play Quiz</button>
+              </div>
+              <div class="quiz-kid"></div>
+            </div>
+          </section>
+
+          <nav class="bottom-nav">
+            <button class="bottom-item active"><span>⌂</span><small>Home</small></button>
+            <button class="bottom-item"><span>⌕</span><small>Search</small></button>
+            <button class="bottom-item"><span>▣</span><small>Class</small></button>
+            <button class="bottom-item"><span>◔</span><small>Notifications</small></button>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
