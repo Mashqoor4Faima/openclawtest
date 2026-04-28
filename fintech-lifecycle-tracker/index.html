@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintech Project Lifecycle Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Fintech Example Project</p>
+        <h1>Project Lifecycle Change Tracker</h1>
+        <p class="subtitle">
+          A browser app that tracks phase-by-phase changes for a sample fintech product:
+          <strong>PulsePay</strong>, a digital payments and lending platform.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="stat">
+          <span>Total changes</span>
+          <strong id="totalChanges">0</strong>
+        </div>
+        <div class="stat">
+          <span>Open risks</span>
+          <strong id="openRisks">0</strong>
+        </div>
+        <div class="stat">
+          <span>Current phase</span>
+          <strong id="currentPhase">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel span-2">
+        <div class="panel-head">
+          <h2>Lifecycle timeline</h2>
+          <button id="resetBtn" class="ghost-btn">Reset demo data</button>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Add change</h2>
+        </div>
+        <form id="changeForm" class="form">
+          <label>
+            Title
+            <input type="text" name="title" placeholder="Example: Add AML screening" required />
+          </label>
+
+          <label>
+            Lifecycle phase
+            <select name="phase" required></select>
+          </label>
+
+          <label>
+            Change type
+            <select name="type" required>
+              <option value="Scope">Scope</option>
+              <option value="Compliance">Compliance</option>
+              <option value="Tech">Tech</option>
+              <option value="Risk">Risk</option>
+              <option value="Stakeholder">Stakeholder</option>
+              <option value="Release">Release</option>
+            </select>
+          </label>
+
+          <label>
+            Impact
+            <select name="impact" required>
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+
+          <label>
+            Owner
+            <input type="text" name="owner" placeholder="Product, Engineering, Risk..." required />
+          </label>
+
+          <label>
+            Status
+            <select name="status" required>
+              <option value="Planned">Planned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+              <option value="Blocked">Blocked</option>
+            </select>
+          </label>
+
+          <label>
+            Summary
+            <textarea name="summary" rows="4" placeholder="What changed, why it changed, and expected project impact" required></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn">Save change</button>
+        </form>
+      </section>
+
+      <section class="panel span-2">
+        <div class="panel-head filters">
+          <h2>Change log</h2>
+          <div class="filter-row">
+            <select id="phaseFilter">
+              <option value="All">All phases</option>
+            </select>
+            <select id="typeFilter">
+              <option value="All">All types</option>
+              <option value="Scope">Scope</option>
+              <option value="Compliance">Compliance</option>
+              <option value="Tech">Tech</option>
+              <option value="Risk">Risk</option>
+              <option value="Stakeholder">Stakeholder</option>
+              <option value="Release">Release</option>
+            </select>
+          </div>
+        </div>
+        <div id="changeLog" class="change-log"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>How this demo is structured</h2>
+        </div>
+        <ul class="notes">
+          <li>Uses a realistic fintech sample project instead of blank placeholders.</li>
+          <li>Tracks changes by lifecycle phase: discovery, design, build, compliance, UAT, launch.</li>
+          <li>Saves edits in <code>localStorage</code> so it keeps data in your browser.</li>
+          <li>Easy to host on Replit or GitHub Pages later.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

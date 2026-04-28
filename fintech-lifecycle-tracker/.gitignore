@@ -1,0 +1,4 @@
+# Optional if you later add tooling
+node_modules/
+dist/
+.env
